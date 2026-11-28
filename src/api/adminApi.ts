@@ -1,9 +1,11 @@
 //this function will send the new comic to the API 
 //information will be gotten from the front end 
 // with a form only accessible from the admin side
-
 const API_URL = "http://localhost:5147";
-const TOKEN = sessionStorage.getItem("token");
+
+function getToken() {
+    return sessionStorage.getItem("token");
+}
 
 export async function createComic(title: string, description: string | null, episode: number | null ) {
     
@@ -11,7 +13,7 @@ export async function createComic(title: string, description: string | null, epi
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${TOKEN}`,
+            "Authorization": `Bearer ${getToken()}`,
         },
         //stringify turns the object into a JSON text to send.
         //{title, description, episode} is short for { title : title ... (etc)}
@@ -32,7 +34,7 @@ export async function updateComic(id: number, title: string, description: string
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${TOKEN}`,
+            "Authorization": `Bearer ${getToken()}`,
         },
         //stringify turns the object into a JSON text to send.
         //{title, description, episode} is short for { title : title ... (etc)}
@@ -51,7 +53,7 @@ export async function deleteComic(id:number) {
     const response = await fetch(`${API_URL}/comics/${id}`, {
         method: "DELETE",
         headers: {
-            "Authorization": `Bearer ${TOKEN}`
+            "Authorization": `Bearer ${getToken()}`
         },
     });
 
@@ -70,7 +72,7 @@ export async function createCharacter(name: string, age: number | null , gender 
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${TOKEN}`,
+            "Authorization": `Bearer ${getToken()}`,
         },
    
         body: JSON.stringify({name, age, gender, description}),
@@ -90,7 +92,7 @@ export async function updateCharacter(id: number, name: string, age: number | nu
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${TOKEN}`,
+            "Authorization": `Bearer ${getToken()}`,
         },
 
         body: JSON.stringify({name, age, gender, description}),
@@ -108,7 +110,7 @@ export async function deleteCharacter(id:number) {
     const response = await fetch(`${API_URL}/characters/${id}`, {
         method: "DELETE",
         headers: {
-            "Authorization": `Bearer ${TOKEN}`
+            "Authorization": `Bearer ${getToken()}`
         },
     });
 
