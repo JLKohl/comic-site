@@ -2,7 +2,7 @@
 
 This project is a continuation of my comic site. Over the past two weeks, I have added an admin panel to add and edit comics and characters. I have also added Google OAuth so that the admin panel is protected and only authorized users can get to it. This was done so that I could learn more about adding administrative panels to a site and how to protect them with Google OAuth.
 
-[Software Demo Video](http://youtube.link.goes.here)
+[Software Demo Video](https://youtu.be/w_6Dm66SEm4?si=m86LVBPeJfY8SBGD)
 
 # Development Environment
 
@@ -17,7 +17,7 @@ This project is a continuation of my comic site. Over the past two weeks, I have
 - [VS Code](https://code.visualstudio.com/) (1.140.1): code editor
 - [Git](https://git-scm.com/) (2.52.0): version control
 - [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) (0.25.1): VS Code extension by Huachao Mao, used with `ComicApi.http` to test the endpoints
-- [Claude Code](https://claude.com/download) (Claude Opus 5.5): AI assistant used in VS Code for explaining TypeScript and React concepts, finding reference code for concepts that were not understood, and spell checking work. Used several times when multiple components needed correction at once, such as a missing space in "Bearer ", and to identify line numbers of errors that needed corrections. Also used to compile  and add commits and messgaes to README5.md.
+- [Claude Code](https://claude.com/download) (Claude Opus 5.5): AI assistant used in VS Code for explaining TypeScript and React concepts, finding reference code for concepts that were not understood, and spell checking work. Used to hold onto and help manage the work timeline and schedule. Used several times when multiple components needed correction at once, such as a missing space in "Bearer ", and to identify line numbers of errors that needed corrections. Also used to compile and add commits and messages to README5.md.
 - [Google Cloud Console](https://console.cloud.google.com/): set up the OAuth Client ID
 - [.NET user-secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets): keeps private settings out of GitHub
 
@@ -88,6 +88,7 @@ This project is a continuation of my comic site. Over the past two weeks, I have
 
 - Add a log out button to the admin page.
 - Make a more user-friendly front end.
+- Break some of the code out into more components.
 - Add actual comics to the database that can be displayed on the website.
 - Add pictures to name links in characters and character details.
 
