@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { GoogleLogin } from "@react-oauth/google";
 import { createComic } from "../api/adminApi";
 import { EditComicForm } from "../components/EditComicForm";
 import { EditCharacterForm } from "../components/EditCharacterForm";
@@ -10,7 +11,9 @@ export function Admin (){
     const [description, setDescription] = useState("");
     const [episode, setEpisode] = useState("");
     const [message, setMessage] = useState<string | null>(null);
+    const [token, setToken] = useState<string | null>(sessionStorage.getItem("token"));
 
+    
     function handleSubmit(e: React.SubmitEvent<HTMLFormElement>){
         e.preventDefault();//prevents page from reloading 
 
@@ -38,33 +41,51 @@ export function Admin (){
     return (
         <main>
             <h1>Admin Page</h1>
-            <h2>Add Comic</h2>
-            <form onSubmit={handleSubmit}>
-                <label>
-                    Title
-                    <input value={title} onChange={e => setTitle(e.target.value)} />
-                </label>
 
-                <label>
-                    Description
-                    <input value={description} onChange={e => setDescription(e.target.value)}/>
-                </label>
+                {/* adding goggole authorization */}
+                {!token ? (
+                    <GoogleLogin 
+                    onSuccess={ res => {
+                        console.log(res.credential)
+                        setToken(res.credential ?? null);
+                        sessionStorage.setItem("token", res.credential ?? "");
+                    }}
+                    onError={() => setMessage("Sign in failed")}
+                />
+                ) : (<>
 
-                <label>
-                    Episode
-                    <input type="number" value={episode} onChange={e => setEpisode(e.target.value)}/>
-                </label>
+                    <h2>Add Comic</h2>
+                    <form onSubmit={handleSubmit}>
+                        <label>
+                            Title
+                            <input value={title} onChange={e => setTitle(e.target.value)} />
+                        </label>
 
-                <button type="submit">Add my Comic</button>
-            </form>
+                        <label>
+                            Description
+                            <input value={description} onChange={e => setDescription(e.target.value)}/>
+                        </label>
 
-            
-            <EditComicForm />
-            <AddCharacter />
-            <EditCharacterForm />
-           
+                        <label>
+                            Episode
+                            <input type="number" value={episode} onChange={e => setEpisode(e.target.value)}/>
+                        </label>
 
-            {message && <p>{message}</p>}
+                        <button type="submit">Add my Comic</button>
+                    </form>
+
+                    
+                    <EditComicForm />
+                    <AddCharacter />
+                    <EditCharacterForm />
+                
+
+                    {message && <p>{message}</p>}
+
+                
+                </>)}
+ 
+
 
         </main>
     );
