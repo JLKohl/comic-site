@@ -36,7 +36,7 @@ export function Admin (){
 
     return (
         <main>
-            <h1>Admin</h1>
+            <h1>Edit</h1>
             <form onSubmit={handleSubmit}>
                 <label>
                     Title

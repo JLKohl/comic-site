@@ -1,26 +1,30 @@
 import { useState, useEffect} from "react";
-import { getComics } from "../api/comicAPI";
-import { Comic } from "../model/comic";
-import { deleteComic, updateComic } from "../api/adminApi";
+import { Character } from "../model/character";
+import { deleteCharacter, updateCharacter } from "../api/adminApi";
+import { getCharacters } from "../api/characterAPI";
+import { CharacterSelect } from "./CharacterSelect";
+
 
 
 export function EditCharacterForm(){
 
-    const [comics, setComics] = useState<Comic[]>([]);
+    const [characters, setCharacters] = useState<Character[]>([]);
     const [editId, setEditID] = useState<number | null>(null);
-    const [title, setTitle] = useState("");
+    const [name, setName] = useState("");
+    const [age, setAge] = useState("");
+    const [gender, setGender] = useState("");
     const [description, setDescription] = useState("");
-    const [episode, setEpisode] = useState("");
     const [message, setMessage] = useState<string | null>(null);
 
+    //error const
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
 
-    function loadComics(){
-        getComics()
-            .then(comics => {
-            comics.sort((first, second) => (first.episode ?? 0) - (second.episode ?? 0));
-            setComics(comics);//fetches the information and then saves the result into a state
+    function loadCharacters(){
+       getCharacters()
+            .then(characters => {
+            characters.sort((first, second) => first.name.localeCompare(second.name));
+            setCharacters(characters);//fetches the information and then saves the result into a state
             })
             .catch(() => setError("Looks like the kids have run off with the page! Try again later!" ))
             .finally(() => setLoading(false));
@@ -29,30 +33,32 @@ export function EditCharacterForm(){
     //useEffect says "run this code after the page loads."
     //this is a built in React function
     useEffect(() =>{
-        loadComics();
+        loadCharacters();
     }, []);
 
 
-    function handlePick(comicId: number | null) {
+    function handlePick(characterId: number | null) {
     //nothing is picked so we clear the inputs from the form
-    if (comicId === null) {
+    if (characterId === null) {
         setEditID(null);
-        setTitle("");
+        setName("");
+        setAge("");
+        setGender("");
         setDescription("");
-        setEpisode("");
 
         return;
     }
 
-    //find that comic inside of the list
-    const comic = comics.find(c => c.comicId === comicId);
-    if (!comic) return;
+    //find that character inside of the list
+    const character = characters.find(c => c.characterId === characterId);
+    if (!character) return;
 
     //fill the inputs
-    setEditID(comic.comicId);
-    setTitle(comic.title);
-    setDescription(comic.description ?? "");
-    setEpisode(comic.episode?.toString() ?? "");
+    setEditID(character.characterId);
+    setName(character.name);
+    setAge(character.age?.toString() ?? "");
+    setGender(character.gender ?? "");
+    setDescription(character.description ?? "");
     }
 
     function handleEdit(e: React.SubmitEvent<HTMLFormElement>) {
@@ -60,61 +66,66 @@ export function EditCharacterForm(){
     if (editId === null) return; // nothing picked yet
 
     //making sure the title is not empty
-    if (title.trim() === "") {
-        setMessage("Title is required.");
+    if (name.trim() === "") {
+        setMessage("Name is required.");
         return;
     }
 
     //making sure that the number can not be negative
-    if ( episode !== "" && Number(episode) < 0) {
+    if ( age !== "" && Number(age) < 0) {
         setMessage("Episode can't be negative.");
         return;
     }
 
-    updateComic(editId, title, description ? String(description) : null, episode ? Number(episode) : null)
+    updateCharacter(editId, name, age ? Number(age) : null, gender? String(gender) : null, description ? String(description) : null)
         .then(() => {
-            setMessage("Comic updated!");
-            loadComics();
+            setMessage("character updated!");
+            loadCharacters();
         })
-        .catch(() => setMessage("Could not update comic."));
+        .catch(() => setMessage("Could not update character."));
     }
 
     function handleDelete(){
         if (editId === null) return;
-        if (!confirm("Delete this comic?")) return;
+        if (!confirm("Delete this character?")) return;
 
-        deleteComic(editId)
+        deleteCharacter(editId)
             .then(() => {
-                setMessage("Comic deleted.");
+                setMessage("character deleted.");
                 handlePick(null);
-                loadComics();
+                loadCharacters();
             })
-            .catch(() => setMessage("Could not delete comic."));
+            .catch(() => setMessage("Could not delete character."));
     
     }
 
     return(
     <div>
-        <h2>Edit A Comic</h2>
+        <h2>Edit A character</h2>
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
         
-        <ComicSelect comics={comics} onPick={handlePick} />
+        <CharacterSelect characters={characters} onPick={handlePick} />
 
         <form onSubmit={handleEdit}>
             <label>
                 Title
-                <input value={title} onChange={e => setTitle(e.target.value)} />
+                <input value={name} onChange={e => setName(e.target.value)} />
+            </label>
+
+            <label>
+                Age
+                <input value={age} onChange={e => setAge(e.target.value)} />
+            </label>
+
+            <label>
+                Gender
+                <input value={gender} onChange={e => setGender(e.target.value)} />
             </label>
 
             <label>
                 Description
                 <input value={description} onChange={e => setDescription(e.target.value)}/>
-            </label>
-
-            <label>
-                Episode
-                <input type="number" value={episode} onChange={e => setEpisode(e.target.value)}/>
             </label>
 
             <button type="submit">Save Changes</button>
