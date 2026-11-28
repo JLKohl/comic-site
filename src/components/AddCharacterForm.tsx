@@ -36,7 +36,7 @@ export function AddCharacter (){
 
     return (
         <main>
-            <h1>Admin</h1>
+            <h2>Add Character</h2>
             <form onSubmit={handleSubmit}>
                 <label>
                     Name
