@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createComic } from "../api/adminApi";
 import { EditComicForm } from "../components/EditComicForm";
+import { EditCharacterForm } from "../components/EditCharacterForm";
 import { AddCharacter } from "../components/AddCharacterForm";
 
 
@@ -36,7 +37,7 @@ export function Admin (){
 
     return (
         <main>
-            <h1>Edit</h1>
+            <h1>Admin</h1>
             <form onSubmit={handleSubmit}>
                 <label>
                     Title
@@ -56,8 +57,11 @@ export function Admin (){
                 <button type="submit">Add my Comic</button>
             </form>
 
+            
             <EditComicForm />
             <AddCharacter />
+            <EditCharacterForm />
+           
 
             {message && <p>{message}</p>}
 

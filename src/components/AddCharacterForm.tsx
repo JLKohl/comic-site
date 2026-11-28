@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { createCharacter } from "../api/adminApi";
-import { EditCharacterForm } from "../components/EditCharacterForm";
 
 
 export function AddCharacter (){
@@ -61,8 +60,6 @@ export function AddCharacter (){
 
                 <button type="submit">Add my Comic</button>
             </form>
-
-            <EditCharacterForm />
 
             {message && <p>{message}</p>}
 
