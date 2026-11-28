@@ -25,7 +25,7 @@ export function AddCharacter (){
 
         createCharacter(name, age ? Number(age) : null, gender ? String(gender) : null, description ? String(description) : null)
             .then(() => {
-                setMessage("Comic successfully added.");
+                setMessage("Character successfully added.");
                 setName("");
                 setAge("");
                 setGender("");
@@ -58,7 +58,7 @@ export function AddCharacter (){
                     <input value={description} onChange={e => setDescription(e.target.value)}/>
                 </label>
 
-                <button type="submit">Add my Comic</button>
+                <button type="submit">Add my Character</button>
             </form>
 
             {message && <p>{message}</p>}
